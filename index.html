@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barley & Jam — Louis Trichardt</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amber: #C8831A;
+    --deep: #1A1208;
+    --cream: #F5EDDC;
+    --rust: #8B3A1C;
+    --gold: #E4A93C;
+    --sage: #4A5240;
+    --warm-white: #FAF6EE;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--deep);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--deep);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,131,26,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(139,58,28,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 50% at 90% 20%, rgba(228,169,60,0.12) 0%, transparent 60%);
+  }
+
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 14vw, 9rem);
+    font-weight: 900;
+    line-height: 0.92;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--amber);
+    display: block;
+  }
+
+  .hero-amp {
+    font-size: 0.6em;
+    color: var(--gold);
+    vertical-align: middle;
+    font-style: normal;
+  }
+
+  .hero-tagline {
+    margin-top: 1.8rem;
+    font-size: 1rem;
+    color: rgba(245,237,220,0.6);
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    gap: 1rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--deep);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border-color: rgba(245,237,220,0.4);
+    color: var(--cream);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    transform: translateY(-2px);
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(245,237,220,0.35);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(200,131,26,0.6), transparent);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 2.5rem;
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(26,18,8,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(200,131,26,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-logo span { color: var(--amber); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,237,220,0.65);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+  }
+
+  .about-visual {
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+  }
+
+  .about-mural {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, #C8831A 0%, #8B3A1C 30%, #1A1208 60%, #4A5240 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .mural-art {
+    width: 85%; height: 85%;
+    position: relative;
+    opacity: 0.9;
+  }
+
+  /* SVG mural-inspired art */
+  .about-visual::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 70%, var(--warm-white));
+    pointer-events: none;
+  }
+
+  .about-text {
+    background: var(--warm-white);
+    padding: 6rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--deep);
+  }
+
+  .about-text h2 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: rgba(26,18,8,0.75);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-stats {
+    display: flex; gap: 3rem; margin-top: 3rem;
+    border-top: 1px solid rgba(200,131,26,0.2);
+    padding-top: 2rem;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-top: 0.3rem;
+  }
+
+  /* ── MENU HIGHLIGHTS ── */
+  .menu-section {
+    background: var(--deep);
+    padding: 7rem 4rem;
+    overflow: hidden;
+  }
+
+  .menu-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .menu-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+
+  .menu-header h2 em {
+    color: var(--amber);
+    font-style: italic;
+    display: block;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .menu-card {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid rgba(200,131,26,0.15);
+    border-bottom: 1px solid rgba(200,131,26,0.15);
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-card:last-child,
+  .menu-card:nth-child(3n) { border-right: none; }
+
+  .menu-card:hover {
+    background: rgba(200,131,26,0.06);
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--amber);
+    transition: width 0.4s ease;
+  }
+
+  .menu-card:hover::before { width: 100%; }
+
+  .menu-emoji {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+    filter: saturate(0.8);
+  }
+
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+
+  .menu-item-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(245,237,220,0.5);
+    font-style: italic;
+  }
+
+  .menu-item-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--amber);
+    margin-top: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── DRINKS ── */
+  .drinks-section {
+    background: var(--cream);
+    padding: 7rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .drinks-section::before {
+    content: 'COCKTAILS';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(200,131,26,0.06);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .drinks-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .drinks-section h2 em { color: var(--amber); font-style: italic; }
+
+  .drinks-section p {
+    font-size: 1rem;
+    color: rgba(26,18,8,0.6);
+    font-style: italic;
+    max-width: 500px;
+    margin: 0 auto 4rem;
+    position: relative;
+  }
+
+  .drinks-row {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .drink-pill {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 0.8rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(200,131,26,0.3);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .drink-pill:hover {
+    background: var(--amber);
+    color: var(--deep);
+    border-color: var(--amber);
+    transform: translateY(-3px);
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-section {
+    background: var(--deep);
+    padding: 7rem 4rem;
+    overflow: hidden;
+  }
+
+  .reviews-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .reviews-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .stars-display {
+    display: flex; justify-content: center; align-items: center;
+    gap: 0.4rem; margin: 1rem 0;
+    font-size: 1.6rem;
+  }
+
+  .rating-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(245,237,220,0.5);
+    letter-spacing: 0.1em;
+    margin-left: 0.5rem;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .review-card {
+    background: rgba(245,237,220,0.04);
+    border: 1px solid rgba(200,131,26,0.15);
+    padding: 2.5rem;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .review-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,131,26,0.4);
+  }
+
+  .review-quote {
+    font-size: 3rem;
+    color: var(--amber);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+  }
+
+  .review-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(245,237,220,0.7);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .review-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.3rem; }
+
+  /* ── INFO ── */
+  .info-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .info-map {
+    background: var(--sage);
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .map-placeholder {
+    text-align: center;
+    color: rgba(245,237,220,0.7);
+    padding: 3rem;
+  }
+
+  .map-pin-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .map-address {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .map-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,237,220,0.5);
+  }
+
+  .info-details {
+    background: var(--amber);
+    padding: 5rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .info-details h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--deep);
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  .info-row {
+    display: flex; gap: 1.5rem;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    font-size: 1.2rem;
+    width: 2rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .info-row-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(26,18,8,0.5);
+    margin-bottom: 0.3rem;
+  }
+
+  .info-row-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--deep);
+  }
+
+  .info-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(26,18,8,0.12);
+    padding: 0.4rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--deep);
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    display: inline-block;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(200,131,26,0.15);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--cream);
+  }
+
+  .footer-logo span { color: var(--amber); }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: rgba(245,237,220,0.3);
+    text-transform: uppercase;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(245,237,220,0.4);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .about-visual { min-height: 300px; }
+    .about-visual::after { background: linear-gradient(to bottom, transparent 70%, var(--warm-white)); }
+    .about-text { padding: 3rem 1.5rem; }
+    .menu-section { padding: 4rem 1.5rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-card { border-right: none; }
+    .drinks-section { padding: 4rem 1.5rem; }
+    .reviews-section { padding: 4rem 1.5rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .info-section { grid-template-columns: 1fr; }
+    .info-details { padding: 3rem 1.5rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 3rem 1.5rem; }
+    .hero-content { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Barley <span>&</span> Jam</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#drinks">Drinks</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. in Louis Trichardt · American Kitchen & Bar</p>
+    <h1 class="hero-title">
+      Barley
+      <span class="hero-amp">&</span>
+      <em>Jam</em>
+    </h1>
+    <p class="hero-tagline">Where the food is real, the cocktails are cold, and the vibe is always good.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn btn-primary">View Menu</a>
+      <a href="#visit" class="btn btn-outline">Find Us</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-mural">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <!-- Mural-inspired abstract art -->
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#C8831A" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#8B3A1C" stop-opacity="0.7"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#bg)"/>
+        <!-- Abstract face profile -->
+        <path d="M260 50 Q320 80 310 180 Q300 260 240 300 Q180 340 160 280 Q140 220 170 180 Q200 140 220 100 Z" fill="none" stroke="#FAF6EE" stroke-width="3" opacity="0.7"/>
+        <!-- Floral elements -->
+        <circle cx="150" cy="120" r="40" fill="none" stroke="#E4A93C" stroke-width="2.5" opacity="0.8"/>
+        <circle cx="150" cy="120" r="25" fill="none" stroke="#E4A93C" stroke-width="1.5" opacity="0.6"/>
+        <circle cx="150" cy="120" r="10" fill="#E4A93C" opacity="0.5"/>
+        <!-- Petals -->
+        <ellipse cx="150" cy="75" rx="10" ry="22" fill="#FAF6EE" opacity="0.5" transform="rotate(0 150 120)"/>
+        <ellipse cx="150" cy="75" rx="10" ry="22" fill="#FAF6EE" opacity="0.5" transform="rotate(45 150 120)"/>
+        <ellipse cx="150" cy="75" rx="10" ry="22" fill="#FAF6EE" opacity="0.5" transform="rotate(90 150 120)"/>
+        <ellipse cx="150" cy="75" rx="10" ry="22" fill="#FAF6EE" opacity="0.5" transform="rotate(135 150 120)"/>
+        <ellipse cx="150" cy="75" rx="10" ry="22" fill="#FAF6EE" opacity="0.5" transform="rotate(180 150 120)"/>
+        <ellipse cx="150" cy="75" rx="10" ry="22" fill="#FAF6EE" opacity="0.5" transform="rotate(225 150 120)"/>
+        <ellipse cx="150" cy="75" rx="10" ry="22" fill="#FAF6EE" opacity="0.5" transform="rotate(270 150 120)"/>
+        <ellipse cx="150" cy="75" rx="10" ry="22" fill="#FAF6EE" opacity="0.5" transform="rotate(315 150 120)"/>
+        <!-- Second flower -->
+        <circle cx="280" cy="280" r="35" fill="none" stroke="#1A1208" stroke-width="2" opacity="0.6"/>
+        <circle cx="280" cy="280" r="15" fill="#8B3A1C" opacity="0.5"/>
+        <!-- Swirls -->
+        <path d="M80 200 Q120 150 160 200 Q200 250 240 200 Q280 150 320 200" fill="none" stroke="#4A5240" stroke-width="3" opacity="0.7"/>
+        <path d="M60 250 Q100 210 150 260 Q200 310 250 260" fill="none" stroke="#E4A93C" stroke-width="2" opacity="0.6"/>
+        <!-- Text watermark -->
+        <text x="200" y="380" text-anchor="middle" font-family="serif" font-size="14" fill="#FAF6EE" opacity="0.3" letter-spacing="5">BARLEY & JAM</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2>A <em>quaint little place</em> with big pub energy</h2>
+    <p>Tucked into the heart of Louis Trichardt, Barley & Jam is the kind of spot you stumble upon and keep coming back to. Two storeys, creaky wooden stairs (in the best way), and walls that tell stories.</p>
+    <p>We're part American kitchen, part neighbourhood pub — serving proper food, great cocktails, and the kind of atmosphere that makes you stay just one more round.</p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">4.0★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">71+</div>
+        <div class="stat-label">Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">R100</div>
+        <div class="stat-label">Starting from</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <p class="section-label" style="color:var(--gold)">What We Serve</p>
+    <h2>Kitchen <em>Favourites</em></h2>
+  </div>
+  <div class="menu-grid reveal">
+    <div class="menu-card">
+      <span class="menu-emoji">🍗</span>
+      <div class="menu-item-name">Grilled Chicken Wings</div>
+      <div class="menu-item-desc">Smoky, saucy wings served with fries, a side salad, and dipping sauce</div>
+      <div class="menu-item-price">R 100–200</div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🍕</span>
+      <div class="menu-item-name">Pub Pizzas</div>
+      <div class="menu-item-desc">Loaded, hand-stretched bases with generous toppings — best paired with a Castle</div>
+      <div class="menu-item-price">R 100–200</div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🍰</span>
+      <div class="menu-item-name">Chocolate Cake</div>
+      <div class="menu-item-desc">Rich, decadent — the one thing reviewers can't stop mentioning</div>
+      <div class="menu-item-price">R 50–100</div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">☕</span>
+      <div class="menu-item-name">Cappuccino</div>
+      <div class="menu-item-desc">Hot as you like it. Simple, honest, properly made</div>
+      <div class="menu-item-price">R 30–50</div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🥗</span>
+      <div class="menu-item-name">Fresh Sides</div>
+      <div class="menu-item-desc">Crisp salads and seasonal vegetables to round off any meal</div>
+      <div class="menu-item-price">R 50–100</div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🍔</span>
+      <div class="menu-item-name">American Mains</div>
+      <div class="menu-item-desc">Burgers, ribs, and comfort classics done the Barley & Jam way</div>
+      <div class="menu-item-price">R 100–200</div>
+    </div>
+  </div>
+</section>
+
+<!-- DRINKS -->
+<section class="drinks-section" id="drinks">
+  <p class="section-label">The Bar</p>
+  <h2>Great <em>Cocktails</em></h2>
+  <p>From sunset slings to fresh lemonades — our bar is where evenings begin and end well.</p>
+  <div class="drinks-row reveal">
+    <div class="drink-pill">Sunrise Cocktails</div>
+    <div class="drink-pill">Fresh Lemonade</div>
+    <div class="drink-pill">Frozen Slushies</div>
+    <div class="drink-pill">Draft Beer</div>
+    <div class="drink-pill">Mocktails</div>
+    <div class="drink-pill">Castle Lager</div>
+    <div class="drink-pill">Corona</div>
+    <div class="drink-pill">House Wines</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-header reveal">
+    <p class="section-label" style="color:var(--gold)">What People Say</p>
+    <h2 style="color:var(--cream)">Guest Reviews</h2>
+    <div class="stars-display">
+      ⭐⭐⭐⭐<span style="font-size:1rem;color:rgba(245,237,220,0.3)">⭐</span>
+      <span class="rating-num">4.0 · 71 reviews on Google</span>
+    </div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★</div>
+      <p class="review-text">Barley & Jam is a quaint little place that has far more pub vibes than restaurant. Small two storey with creaky wooden stairs — in a good way. Waitress was friendly and kind.</p>
+      <div class="review-author">Jordan du Toit · Local Guide</div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★</div>
+      <p class="review-text">Gooood chocolate cake. Cappuccino was hot as I asked. Background music was good. Overall a nice spot for a relaxed afternoon.</p>
+      <div class="review-author">Annamart Serfontein · Local Guide</div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★</div>
+      <p class="review-text">Outdoor seating and great cocktails make this place stand out. Love the vibe — you can tell there's real character in every corner of the place.</p>
+      <div class="review-author">Hakhakhi S. · Guest</div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info-section" id="visit">
+  <div class="info-map">
+    <div class="map-placeholder">
+      <span class="map-pin-icon">📍</span>
+      <div class="map-address">33 Songozwi Street</div>
+      <div class="map-sub">Louis Trichardt, Limpopo · 0920</div>
+      <br>
+      <a href="https://maps.google.com/?q=Barley+and+Jam+Louis+Trichardt" target="_blank" class="btn btn-outline" style="margin-top:1.5rem; border-color:rgba(245,237,220,0.4); color:var(--cream)">Open in Maps</a>
+    </div>
+  </div>
+  <div class="info-details">
+    <h2>Come Visit<br>Us Today</h2>
+    <div class="info-row">
+      <div class="info-icon">🕐</div>
+      <div>
+        <div class="info-row-label">Hours</div>
+        <div class="info-row-value">Open Now · Closes 9 PM</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-row-label">Address</div>
+        <div class="info-row-value">33 Songozwi St, Louis Trichardt, 0920</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">💰</div>
+      <div>
+        <div class="info-row-label">Price Range</div>
+        <div class="info-row-value">R 100 – R 200 per person</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">🍽</div>
+      <div>
+        <div class="info-row-label">Cuisine</div>
+        <div class="info-row-value">American · Bar & Grill</div>
+      </div>
+    </div>
+    <div style="margin-top:0.5rem">
+      <span class="info-badge">Outdoor Seating</span>
+      <span class="info-badge">Great Cocktails</span>
+      <span class="info-badge">Pub Vibes</span>
+      <span class="info-badge">Two Storeys</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Barley <span>&</span> Jam</div>
+  <p class="footer-tagline">Good food. Cold drinks. Real vibes.</p>
+  <p class="footer-copy">© 2026 · Louis Trichardt</p>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
